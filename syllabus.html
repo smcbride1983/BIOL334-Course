@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Syllabus | BIOL 334</title>
+    <link rel="stylesheet" href="../assets/course.css">
+    <style>
+        /* ============================================================
+           SYLLABUS-SPECIFIC STYLES
+           Shared course.css controls the overall site theme. These
+           styles only supplement it and provide a standalone preview.
+           ============================================================ */
+        :root {
+            --ink: #182d38;
+            --muted: #566873;
+            --navy: #132c3c;
+            --paper: #f5f5f0;
+            --white: #fff;
+            --line: #dbe1de;
+            --gold: #e6b760;
+            --teal: #246c62;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.6 system-ui, sans-serif; }
+        .wrap { width: min(1160px, calc(100% - 48px)); margin: auto; }
+        .header { background: #fff; border-bottom: 1px solid var(--line); }
+        .nav-shell { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 74px; }
+        .brand { display: flex; gap: 12px; align-items: center; font-weight: 800; color: var(--navy); text-decoration: none; line-height: 1.2; }
+        .brand-mark { width: 46px; height: 46px; background: var(--navy); color: white; display: grid; place-items: center; border-radius: 9px; font-size: 13px; }
+        .brand small { display: block; color: var(--muted); font-size: .77rem; font-weight: 500; margin-top: 3px; }
+        .nav { display: flex; flex-wrap: wrap; gap: 6px; }
+        .nav a { color: var(--muted); padding: 8px 11px; font: 650 .9rem system-ui; text-decoration: none; border-radius: 7px; }
+        .nav a[aria-current], .nav a:hover { background: #e8eeec; color: var(--navy); }
+        .skip { position: absolute; left: 10px; top: -80px; background: white; padding: 10px; z-index: 30; }
+        .skip:focus { top: 8px; }
+        a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #b87816; outline-offset: 3px; }
+        .syllabus a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+        .syllabus h1, .syllabus h2, .syllabus h3 { margin: 0; line-height: 1.18; }
+        .syllabus p { margin: 0 0 12px; }
+        .syllabus p:last-child { margin-bottom: 0; }
+        .syllabus ul { padding-left: 1.35rem; margin: 12px 0; }
+        .syllabus li { margin: 5px 0; }
+
+        /* 01. Banner and course facts */
+        .syllabus-hero { margin: 24px 0; padding: 38px 40px; background: var(--navy); border-radius: 16px; color: white; border-bottom: 6px solid var(--teal); }
+        .syllabus-hero .eyebrow { color: #f4ce88; text-transform: uppercase; font-weight: 750; font-size: .78rem; letter-spacing: .12em; }
+        .syllabus-hero h1 { font: 700 clamp(2.25rem, 5vw, 3.7rem)/1.05 Georgia, serif; margin: 12px 0; letter-spacing: -.035em; }
+        .syllabus-hero p { color: #dce7eb; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+        .hero-actions a, .hero-actions button { cursor: pointer; font: 650 .9rem system-ui; padding: 10px 15px; border: 1px solid #ffffff70; border-radius: 7px; color: white; background: transparent; text-decoration: none; }
+        .hero-actions a:hover, .hero-actions button:hover { background: #ffffff20; }
+        .hero-actions .primary { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+        .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 24px; }
+        .fact { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+        .fact dt { color: var(--muted); font-size: .78rem; font-weight: 750; text-transform: uppercase; letter-spacing: .07em; }
+        .fact dd { margin: 6px 0 0; font-size: .98rem; font-weight: 650; }
+        .fact dd small { display: block; font-size: .85rem; color: var(--muted); font-weight: 500; }
+
+        /* 02. Reading layout, sections, tables */
+        .syllabus-layout { display: grid; grid-template-columns: 215px minmax(0,1fr); gap: 22px; align-items: start; }
+        .syllabus-toc { position: sticky; top: 18px; background: white; border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+        .syllabus-toc h2 { font-size: .95rem; margin-bottom: 10px; }
+        .syllabus-toc a { display: block; padding: 7px 0; font-size: .9rem; color: var(--muted); text-decoration: none; }
+        .syllabus-toc a:hover { text-decoration: underline; color: var(--teal); }
+        .syllabus-content { min-width: 0; }
+        .syllabus-section { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; margin: 0 0 18px; scroll-margin-top: 20px; }
+        .syllabus-section h2 { margin-bottom: 17px; font-size: 1.65rem; letter-spacing: -.025em; }
+        .syllabus-section h3 { margin: 20px 0 10px; font-size: 1.12rem; }
+        .table-scroll { overflow-x: auto; margin: 14px 0; }
+        .syllabus table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+        .syllabus th, .syllabus td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+        .syllabus th { background: #e9efed; color: var(--navy); font-size: .84rem; }
+        .syllabus td:last-child, .syllabus th:last-child { text-align: left; }
+        .syllabus tfoot td { background: #edf2ef; font-weight: 750; }
+        .callout { border-left: 4px solid var(--teal); padding: 13px 16px; background: #eef4f0; border-radius: 0 8px 8px 0; margin: 16px 0; }
+        .callout strong { color: var(--navy); }
+        .muted { color: var(--muted); font-size: .88rem; }
+
+        /* 03. Availability and assignment details */
+        .office-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 14px 0; }
+        .office-item { border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: 9px; padding: 13px; }
+        .office-item b, .office-item span { display: block; }
+        .office-item span { font-size: .87rem; color: var(--muted); }
+        details.syllabus-detail { padding: 0; border: 1px solid var(--line); border-radius: 9px; margin-top: 10px; background: #fff; }
+        details.syllabus-detail summary { padding: 15px 16px; cursor: pointer; font-weight: 750; color: var(--navy); }
+        details.syllabus-detail[open] summary { border-bottom: 1px solid var(--line); background: #f4f7f5; border-radius: 8px 8px 0 0; }
+        .detail-body { padding: 16px; }
+        .week-table { min-width: 620px; }
+        .week-table td { font-size: .83rem; width: 20%; }
+        .event { padding: 8px; margin: 0 0 8px; border-radius: 5px; border-left: 3px solid #355e90; background: #edf2f8; }
+        .event b, .event span { display: block; }
+        .event span { font-size: .78rem; }
+        .event.office { border-color: #246c62; background: #e8f3ed; }
+        .event.personal { border-color: #87577e; background: #f3edf5; }
+        .event.writing { border-color: #b17d29; background: #f9f1e0; }
+        .event.meeting { border-color: #9c3c42; background: #f7ebeb; }
+        .event.micro { border-color: #246c62; background: #e6f0ef; }
+
+        /* 04. Grade breakdown */
+        .grade-bar { display: flex; overflow: hidden; border-radius: 8px; height: 25px; margin: 15px 0 12px; }
+        .grade-bar span { height: 100%; }
+        .grade-legend { display: flex; flex-wrap: wrap; gap: 8px 15px; font-size: .82rem; margin-bottom: 18px; }
+        .grade-legend span { display: flex; align-items: center; gap: 6px; }
+        .grade-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; }
+        .exam-color { background: #355e90; }
+        .summary-color { background: #246c62; }
+        .class-color { background: #b17d29; }
+        .case-color { background: #87577e; }
+        .lab-color { background: #668d55; }
+        .grade-scale { max-width: 540px; }
+        .example { border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin: 12px 0; }
+        .example h4 { margin: 0 0 8px; color: var(--teal); }
+        .footer { color: var(--muted); border-top: 1px solid var(--line); padding: 20px 0 28px; font-size: .86rem; }
+        .footer a { color: var(--teal); }
+
+        /* 05. Mobile and printing */
+        @media (max-width: 900px) {
+            .nav-shell { align-items: flex-start; flex-direction: column; gap: 10px; padding: 13px 0; }
+            .syllabus-layout { grid-template-columns: 1fr; }
+            .syllabus-toc { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+            .syllabus-toc h2 { width: 100%; margin: 0; }
+        }
+        @media (max-width: 580px) {
+            .wrap { width: calc(100% - 28px); }
+            .syllabus-hero { padding: 25px 22px; }
+            .facts, .office-grid { grid-template-columns: 1fr; }
+            .syllabus-section { padding: 20px 17px; }
+            .syllabus th, .syllabus td { padding: 9px 8px; }
+            .nav { gap: 2px; }
+            .nav a { padding: 7px; font-size: .82rem; }
+        }
+        @media print {
+            @page { margin: 0.55in; }
+            body { background: white; color: #111; font-size: 10pt; }
+            .wrap { width: 100%; }
+            .header, .skip, .syllabus-toc, .hero-actions, .footer, .grade-bar, .grade-legend, .screen-only { display: none !important; }
+            .syllabus-layout { display: block; }
+            .syllabus-hero { background: white; color: #111; border: 0; border-bottom: 2px solid #222; padding: 0 0 12px; margin: 0 0 12px; }
+            .syllabus-hero p, .syllabus-hero .eyebrow { color: #333; }
+            .syllabus-hero h1 { font-size: 28pt; }
+            .facts { margin-bottom: 10px; gap: 5px; }
+            .fact { padding: 7px; border-radius: 0; }
+            .syllabus-section { padding: 10px 0; border: 0; margin: 0; }
+            .syllabus-section h2, .syllabus-section h3, summary { break-after: avoid; }
+            .syllabus-section h2 { font-size: 16pt; }
+            details.syllabus-detail { break-inside: auto; }
+            .detail-body { padding: 8px 12px; }
+            tr, .office-item, .example { break-inside: avoid; }
+            .syllabus table { font-size: 9pt; }
+            .syllabus td, .syllabus th { padding: 5px; }
+            .table-scroll { overflow: visible; }
+            .syllabus p, .syllabus li { orphans: 3; widows: 3; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to main content</a>
+
+    <!-- COURSE SITE HEADER -->
+    <header class="header">
+        <div class="wrap nav-shell">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark" aria-hidden="true">334</span>
+                <span>BIOL 334<small>Radford University</small></span>
+            </a>
+            <nav class="nav" aria-label="Course navigation">
+                <a href="../index.html">Home</a>
+                <a href="../unit-1/index.html">Unit 1</a>
+                <a href="../unit-2/index.html">Unit 2</a>
+                <a href="../unit-3/index.html">Unit 3</a>
+                <a href="../case-studies/index.html">Case Studies</a>
+                <a href="syllabus.html" aria-current="page">Syllabus</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="wrap syllabus">
+
+        <!-- COURSE TITLE AND ESSENTIAL INFORMATION -->
+        <div class="syllabus-hero">
+            <div class="eyebrow">Spring 2027 · Department of Biology</div>
+            <h1>BIOL 334: General Microbiology</h1>
+            <p>Course syllabus</p>
+            <div class="hero-actions">
+                <a class="primary" href="https://onecampus.radford.edu/">D2L via OneCampus</a>
+                <a href="https://openstax.org/details/books/microbiology">OpenStax textbook</a>
+                <button type="button" id="print-syllabus">Print / save as PDF</button>
+            </div>
+        </div>
+
+        <dl class="facts">
+            <div class="fact"><dt>Instructor</dt><dd>Dr. Steve McBride<small>Office: CS 272</small></dd></div>
+            <div class="fact"><dt>Class meetings</dt><dd>Tuesday &amp; Thursday<small>12:30–1:45 PM · Davis 043</small></dd></div>
+            <div class="fact"><dt>Contact</dt><dd><a href="mailto:smcbride@radford.edu">smcbride@radford.edu</a><small>In-person lecture; no separate lab meeting</small></dd></div>
+        </dl>
+
+        <div class="syllabus-layout">
+            <nav class="syllabus-toc" aria-label="Syllabus contents">
+                <h2>Contents</h2>
+                <a href="#overview">Course overview</a>
+                <a href="#objectives">Learning objectives</a>
+                <a href="#office-hours">Where is Steve?</a>
+                <a href="#materials">Course materials</a>
+                <a href="#grading">Grading</a>
+                <a href="#assignments">Assignments</a>
+                <a href="#schedule">Course schedule</a>
+                <a href="#policies">Course policies</a>
+                <a href="#university">University resources</a>
+            </nav>
+
+            <div class="syllabus-content">
+
+                <!-- 01. COURSE OVERVIEW -->
+                <section id="overview" class="syllabus-section">
+                    <h2>Course overview</h2>
+                    <p>Life on Earth has always depended on the smallest forms of life. Microbes were the first inhabitants of our planet, thriving long before plants or animals appeared. They shaped the atmosphere, built the foundations of ecosystems, and continue to drive nearly every process that sustains life today. In this course, we’ll explore the microbial world—bacteria, archaea, viruses, protists, and fungi—and investigate how these biological entities grow or replicate, adapt, interact, and impact both human health and the environment.</p>
+                    <h3>What you’ll learn</h3>
+                    <p>This course provides an introduction to microbiology with an emphasis on developing a research mindset and applying analytical skills to solve real-world problems. You’ll explore microbial structure and function, metabolism, genetics, evolution, host–microbe interactions, and microbial ecology. Through lecture, virtual laboratory activities, and case studies, you’ll connect microbiology to fields such as medicine, nursing, nutrition, chemistry, and biology.</p>
+                    <h3>How you’ll learn it</h3>
+                    <p>A list of facts and figures without a bigger picture is boring at best and confusing at worst. In this class, we’ll frame our exploration around understanding the microbial world. While many examples will focus on microbes that affect human health, we’ll also investigate how microbes shape ecosystems, drive chemical cycles, and power biotechnological innovations. We’ll use microbes as a lens to connect concepts across biology and make sense of how life functions, interacts, and evolves.</p>
+                    <h3>Topics</h3>
+                    <ul>
+                        <li><strong>Diversity and taxonomy:</strong> bacteria, archaea, viruses, fungi, and protists.</li>
+                        <li><strong>Microbial cell biology:</strong> structure, function, microscopy, and staining.</li>
+                        <li><strong>Growth and metabolism:</strong> nutrition, energy production, and control of microbial growth.</li>
+                        <li><strong>Genetics and molecular biology:</strong> replication, transcription, translation, and horizontal gene transfer.</li>
+                        <li><strong>Host–microbe interactions:</strong> immunity, pathogens, and disease mechanisms.</li>
+                        <li><strong>Applied and environmental microbiology:</strong> biotechnology, biogeochemical cycles, and microbes in everyday life.</li>
+                    </ul>
+                </section>
+
+                <!-- 02. LEARNING OBJECTIVES -->
+                <section id="objectives" class="syllabus-section">
+                    <h2>Learning objectives</h2>
+                    <p>Upon successful completion of this course, you should be able to:</p>
+                    <ul>
+                        <li>Define microbiology and explain its role across health, the environment, and biotechnology.</li>
+                        <li>Describe the diversity, structure, function, metabolism, and genetics of microorganisms.</li>
+                        <li>Explain interactions between microorganisms, their hosts, and their environments.</li>
+                        <li>Recognize biological and clinical problems that require a microbial perspective.</li>
+                        <li>Analyze and interpret data related to microbial processes.</li>
+                        <li>Explain the principles and applications of common microbiological laboratory and diagnostic techniques.</li>
+                        <li>Apply microbiological concepts to real-world problems and case studies.</li>
+                    </ul>
+                </section>
+
+                <!-- 03. OFFICE HOURS / AVAILABILITY -->
+                <section id="office-hours" class="syllabus-section">
+                    <h2>Where is Steve?</h2>
+                    <p>Office hours are a time to ask questions, discuss course material, review your progress, or get help. You are also welcome to schedule an appointment by email.</p>
+                    <div class="office-grid">
+                        <div class="office-item"><b>Monday</b><span>11 AM–12 PM</span><span>CS 272</span></div>
+                        <div class="office-item"><b>Thursday</b><span>11 AM–12 PM</span><span>CS 272</span></div>
+                        <div class="office-item"><b>Friday</b><span>11 AM–12 PM</span><span>Reed Hall Lobby</span></div>
+                    </div>
+                    <p><strong>By appointment:</strong> <a href="mailto:smcbride@radford.edu">smcbride@radford.edu</a></p>
+
+                    <details class="syllabus-detail screen-only">
+                        <summary>View my weekly schedule</summary>
+                        <div class="detail-body">
+                            <p class="muted">Scheduled commitments are listed below. Unlisted time is not necessarily available; contact me to arrange an appointment.</p>
+                            <div class="table-scroll" tabindex="0" role="region" aria-label="Weekly instructor schedule">
+                                <table class="week-table">
+                                    <thead><tr><th scope="col">Monday</th><th scope="col">Tuesday</th><th scope="col">Wednesday</th><th scope="col">Thursday</th><th scope="col">Friday</th></tr></thead>
+                                    <tbody><tr>
+                                        <td>
+                                            <div class="event personal"><b>German class</b><span>10–10:50 AM</span><span>Hemphill Hall</span></div>
+                                            <div class="event office"><b>Office hours</b><span>11 AM–12 PM · CS 272</span></div>
+                                            <div class="event writing"><b>Protected writing</b><span>2–4 PM</span></div>
+                                        </td>
+                                        <td>
+                                            <div class="event"><b>BIOL 112 lecture</b><span>9:30–10:45 AM · CS 087</span></div>
+                                            <div class="event micro"><b>BIOL 334 lecture</b><span>12:30–1:45 PM · Davis 043</span></div>
+                                        </td>
+                                        <td>
+                                            <div class="event personal"><b>German class</b><span>10–10:50 AM</span><span>Hemphill Hall</span></div>
+                                            <div class="event"><b>BIOL 112 laboratory</b><span>2–4:50 PM · CS 153</span></div>
+                                        </td>
+                                        <td>
+                                            <div class="event"><b>BIOL 112 lecture</b><span>9:30–10:45 AM · CS 087</span></div>
+                                            <div class="event office"><b>Office hours</b><span>11 AM–12 PM · CS 272</span></div>
+                                            <div class="event micro"><b>BIOL 334 lecture</b><span>12:30–1:45 PM · Davis 043</span></div>
+                                            <div class="event writing"><b>Protected writing</b><span>2–4 PM</span></div>
+                                        </td>
+                                        <td>
+                                            <div class="event personal"><b>German class</b><span>10–10:50 AM</span><span>Hemphill Hall</span></div>
+                                            <div class="event office"><b>Office hours</b><span>11 AM–12 PM · Reed Hall Lobby</span></div>
+                                            <div class="event meeting"><b>Department / committee meetings</b><span>12–2 PM</span></div>
+                                            <div class="event meeting"><b>Research lab meeting</b><span>2–3 PM</span></div>
+                                        </td>
+                                    </tr></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+                </section>
+
+                <!-- 04. REQUIRED MATERIALS -->
+                <section id="materials" class="syllabus-section">
+                    <h2>What will you need?</h2>
+                    <p><strong>Textbook:</strong> <a href="https://openstax.org/details/books/microbiology">Microbiology by OpenStax</a> is available free online.</p>
+                    <p><strong>Course website:</strong> Use the three unit pages and clinical case study section to access course lessons, activities, and schedules.</p>
+                    <p><strong>D2L:</strong> Access through <a href="https://onecampus.radford.edu/">OneCampus</a> (search for D2L). Use D2L for assignments, quizzes, course announcements, and grades.</p>
+                    <p>There is no separate in-person laboratory section for this course. Virtual laboratory activities will be completed outside of class.</p>
+                </section>
+
+                <!-- 05. GRADING -->
+                <section id="grading" class="syllabus-section">
+                    <h2>How are we measuring what you’ve learned?</h2>
+                    <p>Your final grade is based on 100 course points.</p>
+                    <div class="grade-bar" role="img" aria-label="Exams 60 points, weekly summaries 10 points, in-class activities 10 points, case studies 15 points, virtual laboratories 5 points">
+                        <span class="exam-color" style="width:60%"></span>
+                        <span class="summary-color" style="width:10%"></span>
+                        <span class="class-color" style="width:10%"></span>
+                        <span class="case-color" style="width:15%"></span>
+                        <span class="lab-color" style="width:5%"></span>
+                    </div>
+                    <div class="grade-legend" aria-hidden="true">
+                        <span><i class="exam-color"></i> Exams</span><span><i class="summary-color"></i> Summaries</span><span><i class="class-color"></i> In-class</span><span><i class="case-color"></i> Cases</span><span><i class="lab-color"></i> Virtual labs</span>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead><tr><th scope="col">Assignment</th><th scope="col">Full-credit requirement</th><th scope="col">Points</th></tr></thead>
+                            <tbody>
+                                <tr><td>Exams</td><td>3 × 20 points</td><td>60</td></tr>
+                                <tr><td>Weekly summaries</td><td>10 successful submissions</td><td>10</td></tr>
+                                <tr><td>In-class activities</td><td>90% of available points</td><td>10</td></tr>
+                                <tr><td>Clinical case studies</td><td>Highest 5 of 6 (3 points each)</td><td>15</td></tr>
+                                <tr><td>Virtual laboratories</td><td>90% of available points</td><td>5</td></tr>
+                            </tbody>
+                            <tfoot><tr><td colspan="2">Total</td><td>100</td></tr></tfoot>
+                        </table>
+                    </div>
+                    <div class="callout"><strong>Built-in flexibility.</strong> Most non-exam categories offer more opportunities than are needed for full credit. This is intended to accommodate occasional illness, absences, personal obligations, and busy weeks. Make use of this flexibility throughout the semester.</div>
+                    <h3>Letter grades</h3>
+                    <div class="table-scroll grade-scale">
+                        <table>
+                            <thead><tr><th scope="col">Grade</th><th scope="col">Threshold</th><th scope="col">With rounding</th></tr></thead>
+                            <tbody>
+                                <tr><td>A</td><td>90%</td><td>89.75%</td></tr>
+                                <tr><td>B+</td><td>87%</td><td>86.75%</td></tr>
+                                <tr><td>B</td><td>83%</td><td>82.75%</td></tr>
+                                <tr><td>B−</td><td>80%</td><td>79.75%</td></tr>
+                                <tr><td>C+</td><td>77%</td><td>76.75%</td></tr>
+                                <tr><td>C</td><td>73%</td><td>72.75%</td></tr>
+                                <tr><td>C−</td><td>70%</td><td>69.75%</td></tr>
+                                <tr><td>D+</td><td>67%</td><td>66.75%</td></tr>
+                                <tr><td>D</td><td>63%</td><td>62.75%</td></tr>
+                                <tr><td>D−</td><td>60%</td><td>59.75%</td></tr>
+                                <tr><td>F</td><td>Below 60%</td><td>Below 59.75%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Final course grades falling within 0.25 percentage points below the next letter-grade threshold will be rounded up. No additional discretionary rounding will be made.</p>
+                </section>
+
+                <!-- 06. ASSIGNMENT DESCRIPTIONS -->
+                <section id="assignments" class="syllabus-section">
+                    <h2>Assignment descriptions</h2>
+                    <details class="syllabus-detail" open>
+                        <summary>Exams · 60 points</summary>
+                        <div class="detail-body">
+                            <p>There will be three exams throughout the semester, each worth 20 course points. The first two will take place during regularly scheduled class meetings; the third will take place during finals week.</p>
+                            <p>Exams are completed individually and consist of approximately 50 multiple-choice questions. Questions assess knowledge, conceptual understanding, application, and interpretation of data. Exams focus on their corresponding instructional units and are not explicitly cumulative, although previously covered concepts may be needed.</p>
+                            <p>A missed exam receives a zero unless alternative arrangements have been approved by the instructor. Documentation may be required, including a Dean of Students absence notification where appropriate. University-required accommodations and policies apply.</p>
+                            <div class="callout"><strong>Exam 3:</strong> Tuesday, April 27, 2027 at 12:30 PM. See D2L for exam details.</div>
+                        </div>
+                    </details>
+                    <details class="syllabus-detail" open>
+                        <summary>Weekly summaries · 10 points</summary>
+                        <div class="detail-body">
+                            <p>At the end of each eligible week, submit three substantive take-home summaries of concepts covered in class. For each summary, write one associated exam-style question and provide your answer. Your submission must contain three summaries, three questions, and three answers.</p>
+                            <div class="example">
+                                <h4>What counts as a substantive summary?</h4>
+                                <p><strong>Insufficient:</strong> We talked about metabolism.</p>
+                                <p><strong>Substantive:</strong> Microorganisms can generate energy through aerobic respiration, anaerobic respiration, or fermentation. These processes differ in their use of terminal electron acceptors and in the amount of energy that can be captured as ATP.</p>
+                                <p><strong>Question:</strong> What distinguishes aerobic respiration from anaerobic respiration?</p>
+                                <p><strong>Answer:</strong> Aerobic respiration uses oxygen as its terminal electron acceptor, while anaerobic respiration uses a different terminal electron acceptor.</p>
+                            </div>
+                            <p>Each submission is worth one point. Credit is all-or-nothing: no partial credit will be awarded. Work is evaluated for following directions and substantive engagement, not for factual accuracy; however, make every effort to be accurate.</p>
+                            <p>Approximately 12 opportunities will be available. Complete 10 successfully for full credit. Submit through D2L by <strong>Sunday at 11:59 PM</strong> and check D2L for details.</p>
+                        </div>
+                    </details>
+                    <details class="syllabus-detail" open>
+                        <summary>In-class activities · 10 points</summary>
+                        <div class="detail-body">
+                            <p>Throughout the semester, we will periodically complete short in-class quizzes and other graded activities. These may address previously covered material, concepts introduced during class, or the application of microbiological principles.</p>
+                            <p>Points are awarded for accurate responses. The number of available points depends on the activities conducted. Full credit in this category requires earning 90% of available points. The score is capped at 10 course points.</p>
+                            <div class="example"><strong>Example:</strong> If 100 points are available and you earn 90, you receive 10/10 course points. If you earn 81, you receive 9/10 course points.</div>
+                            <p>No make-up opportunities will be provided under normal circumstances.</p>
+                        </div>
+                    </details>
+                    <details class="syllabus-detail" open>
+                        <summary>Clinical case studies · 15 points</summary>
+                        <div class="detail-body">
+                            <p>Six clinical case studies will give you opportunities to apply microbiology to real-world scenarios involving infectious disease, microbial identification, diagnosis, disease transmission, and host–microbe interactions.</p>
+                            <p>Each case study is worth three points and may contain both automatically graded questions and instructor-graded responses. Your five highest case study scores will count toward your final grade, up to 15 points.</p>
+                            <div class="table-scroll">
+                                <table>
+                                    <thead><tr><th scope="col">Case study</th><th scope="col">Available</th><th scope="col">Due</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Week 3</td><td>Week 5</td></tr>
+                                        <tr><td>2</td><td>Week 5</td><td>Week 7</td></tr>
+                                        <tr><td>3</td><td>Week 7</td><td>Week 9</td></tr>
+                                        <tr><td>4</td><td>Week 9</td><td>Week 11</td></tr>
+                                        <tr><td>5</td><td>Week 11</td><td>Week 13</td></tr>
+                                        <tr><td>6</td><td>Week 13</td><td>Week 15</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p>Case studies are due <strong>Sunday at 11:59 PM</strong> of the designated week. See the <a href="../case-studies/index.html">case studies page</a> and D2L for assignment details.</p>
+                        </div>
+                    </details>
+                    <details class="syllabus-detail" open>
+                        <summary>Virtual laboratories · 5 points</summary>
+                        <div class="detail-body">
+                            <p>Virtual laboratory activities will complement lecture topics, primarily from Chapters 1–18 of the textbook. They provide opportunities to explore microbiological techniques, experimental approaches, and the interpretation of laboratory results.</p>
+                            <p>Activities are completed outside class and most are accompanied by a short lab review quiz administered through D2L. These quizzes should be straightforward if you have completed the virtual laboratory. Each quiz allows one attempt.</p>
+                            <p>The total number of available points will depend on the activities assigned. Earn 90% of available points for full credit in this category, capped at five course points. Quizzes and assignments are due <strong>Sunday at 11:59 PM</strong>. Consult D2L for assignment availability and details.</p>
+                            <div class="example"><strong>Example:</strong> If you earn 90% or more of available virtual lab points, you receive 5/5 course points. If you earn 81%, you receive 4.5/5 course points.</div>
+                        </div>
+                    </details>
+                </section>
+
+                <!-- 07. COURSE SCHEDULE -->
+                <section id="schedule" class="syllabus-section">
+                    <h2>When will you learn it?</h2>
+                    <p>Lecture meets Tuesdays and Thursdays, 12:30–1:45 PM, in Davis 043. Instruction is organized into three units and accompanied by weekly online assignments. Refer to the unit pages for the detailed schedule; D2L provides current due dates.</p>
+                    <ul>
+                        <li><a href="../unit-1/index.html">Unit 1 schedule and lessons</a></li>
+                        <li><a href="../unit-2/index.html">Unit 2 schedule and lessons</a></li>
+                        <li><a href="../unit-3/index.html">Unit 3 schedule and lessons</a></li>
+                        <li><a href="../case-studies/index.html">Clinical case studies</a></li>
+                    </ul>
+                    <div class="callout"><strong>Final exam:</strong> Tuesday, April 27, 2027, at 12:30 PM. Exam 3 covers Unit 3.</div>
+                </section>
+
+                <!-- 08. COURSE POLICIES -->
+                <section id="policies" class="syllabus-section">
+                    <h2>Course policies</h2>
+                    <h3>Attendance</h3>
+                    <p>Attendance is strongly encouraged but is not separately graded. However, part of your grade comes from in-class activities. Missed activities ordinarily cannot be made up; the grading structure is designed to accommodate occasional absences.</p>
+                    <h3>Late work and missed assignments</h3>
+                    <p>No late work or make-up assignments will be accepted under normal circumstances. Many assignment categories incorporate built-in flexibility. Take advantage of available opportunities throughout the semester. Exceptions apply where required by approved academic accommodations or university policy. Missed exams are addressed separately in the exam policy.</p>
+                    <h3>Artificial intelligence and academic integrity</h3>
+                    <p>The purpose of course assignments is to develop your own understanding of microbiology and your ability to interpret, explain, and apply scientific concepts.</p>
+                    <p>Use of generative artificial intelligence tools, including ChatGPT and similar platforms, to complete assignments, quizzes, case studies, or examinations is prohibited. This includes having AI generate, rewrite, summarize, or answer assignment content for you. All submitted work must reflect your own thinking and understanding. Suspected violations will be addressed through Radford University's academic integrity procedures.</p>
+                    <p>In particular, weekly summaries are graded for following directions and substantive engagement, not factual accuracy. I would rather see an imperfect explanation that reflects your own understanding than a polished explanation generated by AI.</p>
+                </section>
+
+                <!-- 09. UNIVERSITY POLICIES & SUPPORT -->
+                <section id="university" class="syllabus-section">
+                    <h2>University policies and resources</h2>
+                    <details class="syllabus-detail" open>
+                        <summary>Academic integrity and the Honor Pledge</summary>
+                        <div class="detail-body">
+                            <p>All students are expected to uphold the Radford University Honor Pledge and follow the Standards of Student Conduct.</p>
+                            <blockquote class="callout">I shall uphold the values and ideals of Radford University by engaging in responsible behavior and striving always to be accountable for my actions while holding myself and others to the highest moral and ethical standards of academic integrity and good citizenship as defined in the Standards.</blockquote>
+                            <p>See the official <a href="https://www.radford.edu/conduct/_documents/sa-po-1300-standards-of-student-conduct.pdf">Standards of Student Conduct</a> and university <a href="https://www.radford.edu/admissions/online/state-authorizations.html">Honor Pledge</a>. Academic integrity concerns will be handled under university procedures.</p>
+                        </div>
+                    </details>
+                    <details class="syllabus-detail">
+                        <summary>Accessibility and academic accommodations</summary>
+                        <div class="detail-body">
+                            <p>Students seeking academic accommodations should contact Radford University's Center for Accessibility Services (CAS). If you have an approved access plan, contact me so we can discuss appropriate arrangements.</p>
+                            <p><a href="https://www.radford.edu/accessibility-services/">Center for Accessibility Services</a> · <a href="mailto:cas@radford.edu">cas@radford.edu</a></p>
+                        </div>
+                    </details>
+                    <details class="syllabus-detail">
+                        <summary>Absences and student support</summary>
+                        <div class="detail-body">
+                            <p>For significant circumstances affecting class attendance, consult the <a href="https://www.radford.edu/dean-of-students/student-advocacy/absence-notification.html">Office of the Dean of Students' absence notification guidance</a>. An absence notification documents a circumstance; academic arrangements are determined in accordance with course and university policies.</p>
+                        </div>
+                    </details>
+                    <details class="syllabus-detail">
+                        <summary>Title IX, discrimination and harassment</summary>
+                        <div class="detail-body">
+                            <p>Radford University prohibits discrimination and harassment. Visit the <a href="https://www.radford.edu/compliance/index.html">Office of Compliance</a> for Title IX information, reporting options, and support resources, or call 540-831-5307.</p>
+                        </div>
+                    </details>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="wrap footer">
+        BIOL 334 · Spring 2027 · Dr. Steve McBride · <a href="mailto:smcbride@radford.edu">smcbride@radford.edu</a>
+    </footer>
+
+    <!-- PRINT: expand all policy and assignment sections; restore afterwards. -->
+    <script>
+        const printButton = document.getElementById('print-syllabus');
+        let originalDetails = [];
+        window.addEventListener('beforeprint', () => {
+            originalDetails = [...document.querySelectorAll('details')].map(detail => [detail, detail.open]);
+            originalDetails.forEach(([detail]) => { detail.open = true; });
+        });
+        window.addEventListener('afterprint', () => {
+            originalDetails.forEach(([detail, wasOpen]) => { detail.open = wasOpen; });
+            originalDetails = [];
+        });
+        printButton.addEventListener('click', () => window.print());
+    </script>
+</body>
+</html>
