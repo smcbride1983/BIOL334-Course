@@ -1,0 +1,23 @@
+/* Chapter 3 only. Shared course.css and lesson.css are loaded first. */
+.chapter-three figure.detail-figure img { max-height: none; width: auto; max-width: 100%; margin-inline: auto; }
+.chapter-three .figures { align-items: start; }
+.chapter-three .figures img { width: 100%; }
+.chapter-three .figures .detail-figure img { max-height: 650px; object-fit: contain; }
+.chapter-three .concept-note { border-left: 4px solid var(--teal); background: var(--lesson-tint); padding: .7rem .9rem; border-radius: .35rem; margin: 1rem 0; }
+.chapter-three .detail-figure figcaption small { white-space: nowrap; }
+.chapter-three .other-wall-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:1rem; margin:1rem 0; }
+.chapter-three .wall-example { border:1px solid var(--line); border-radius:.65rem; padding:.9rem; }
+.chapter-three .wall-diagram { display:grid; grid-template-rows:repeat(3,minmax(28px,auto)); text-align:center; border:1px solid var(--line); border-radius:.4rem; overflow:hidden; margin:.6rem 0; font-size:.85rem; }
+.chapter-three .wall-diagram span { padding:.4rem; background:var(--paper); }
+.chapter-three .wall-diagram .slayer { background:#d7b2e1; font-weight:650; }
+.chapter-three .wall-diagram .membrane-layer { background:#91c4ad; font-weight:650; }
+.chapter-three .stress-scenario { display:grid; gap:.8rem; border:1px solid var(--line); border-radius:.7rem; padding:1rem; margin:1rem 0; }
+.chapter-three .stress-scenario > div { display:grid; grid-template-columns:1fr auto; gap:.15rem .6rem; }
+.chapter-three .stress-value { font-weight:700; font-variant-numeric:tabular-nums; color:var(--teal); }
+.chapter-three .stress-scenario small { grid-column:1/-1; color:var(--muted); }
+.chapter-three .stress-track { grid-column:1/-1; height:14px; background:var(--paper); overflow:hidden; border-radius:4px; }
+.chapter-three .stress-track span { display:block; height:100%; background:var(--teal); border-radius:4px; }
+.chapter-three .specimen-figure img { width:100%; max-width:100%; max-height:none; object-fit:contain; border:1px solid var(--line); }
+.chapter-three .image-credit-link { margin-top:1.4rem; font-size:.85rem; color:var(--muted); }
+.chapter-three .light-path .step-arrow { background:transparent; padding:0; }
+@media(max-width:500px) { .chapter-three .figures { grid-template-columns:1fr; } }
